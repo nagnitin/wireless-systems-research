@@ -1,0 +1,11 @@
+Level,Field,Compared,Differences,MaxAbsDifference,Tolerance
+frame,Choice,60480,0,0.0,0.0
+frame,MSE,60480,0,6.106226635438361e-16,1e-12
+frame,Raw,60480,0,0.0,0.0
+frame,Err1,60480,0,0.0,0.0
+frame,Err2,60480,0,0.0,0.0
+summary,Failed,168,0,0.0,0.0
+summary,Words,168,0,0.0,0.0
+summary,BLER,168,0,4.996003610813204e-16,1e-12
+summary,BER,168,0,1.0408340855860843e-16,1e-12
+summary,MSE,168,0,1.1102230246251565e-16,1e-12

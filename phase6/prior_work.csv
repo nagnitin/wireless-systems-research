@@ -1,0 +1,7 @@
+Topic,Source,Overlap,Technical distinction,Link
+SC-FDE uncertainty,Souto Dinis Silva 2013,Linear equalization uses channel error variance,Our question concerns selection of delay groups before both coded receivers,https://www.it.pt/Publications/PaperConference/13054
+Profile approximation,Hung and Lin 2010,Pilot LMMSE with few profile parameters,Our grid models one abrupt transition instead of a profile from delay moments,https://doi.org/10.1109/TVT.2009.2029862
+Signal covariance,Tong et al.,Leave-one-out selection of shrinkage settings,Here Gaussian predictive likelihood scores discrete cuts rather than quadratic covariance loss,https://arxiv.org/abs/1810.08360
+Soft detection,Soft-output MIMO detectors with channel estimation error,Error-aware soft MIMO decisions,The confidence adjustment is a control shared by the compared methods,https://scholarworks.aub.edu.lb/items/c257ce96-7e03-48d2-9749-936b0241361a
+Transform estimation,Edfors et al.,DFT-domain pilot estimation,DFT-LS here retains known sample-spaced support under the same downstream receiver,https://www.diva-portal.org/smash/get/diva2%3A998637/FULLTEXT01.pdf
+

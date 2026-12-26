@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.so
+*.asv
+*.b64
+.DS_Store
+*.zip
+*.xml
+*.eml
+pilot/Originals/
+CSI_*/
+Mismatch_*/
+Robust_*/
+Adaptive_*/
+Stress_*/

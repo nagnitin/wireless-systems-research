@@ -1,0 +1,18 @@
+24.2.0.2712019 (R2024b)
+[local output directory]
+8 dB seed 501 complete
+8 dB seed 502 complete
+8 dB seed 503 complete
+8 dB seed 504 complete
+8 dB seed 505 complete
+     <strong>Field</strong>        <strong>MaxAbs</strong>      <strong>Differences</strong>
+    <strong>________</strong>    <strong>__________</strong>    <strong>___________</strong>
+
+    "Choice"             0         0     
+    "MSE"        1.249e-16         0     
+    "Raw"                0         0     
+    "Err1"               0         0     
+    "Err2"               0         0     
+    "qhat"      2.6021e-18         0     
+
+Phase 6 MATLAB replay passed.

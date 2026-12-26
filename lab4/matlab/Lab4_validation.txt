@@ -1,0 +1,73 @@
+24.2.0.2712019 (R2024b)
+[local output directory]
+7 dB seed 401 complete
+7 dB seed 402 complete
+7 dB seed 403 complete
+8 dB seed 401 complete
+8 dB seed 402 complete
+8 dB seed 403 complete
+9 dB seed 401 complete
+9 dB seed 402 complete
+9 dB seed 403 complete
+    <strong>dB</strong>       <strong>Profile</strong>         <strong>Wave</strong>        <strong>Method</strong>        <strong>MSE</strong>       <strong>Failed</strong>    <strong>Words</strong>      <strong>BLER</strong>         <strong>BER</strong>   
+    <strong>__</strong>    <strong>_____________</strong>    <strong>________</strong>    <strong>__________</strong>    <strong>________</strong>    <strong>______</strong>    <strong>_____</strong>    <strong>________</strong>    <strong>_________</strong>
+
+    8     "Exponential"    "OFDM"      "Adaptive"    0.063252      66       720     0.091667    0.0041341
+    8     "Exponential"    "OFDM"      "Fixed16"     0.066773      97       720      0.13472     0.005306
+    8     "Exponential"    "OFDM"      "KnownPDP"    0.057632      51       720     0.070833    0.0024685
+    8     "Exponential"    "OFDM"      "Pooled"       0.08046     210       720      0.29167     0.015706
+    8     "Exponential"    "SC-FDE"    "Adaptive"    0.063252     115       720      0.15972    0.0068468
+    8     "Exponential"    "SC-FDE"    "Fixed16"     0.066773     124       720      0.17222    0.0086372
+    8     "Exponential"    "SC-FDE"    "KnownPDP"    0.057632      84       720      0.11667    0.0050076
+    8     "Exponential"    "SC-FDE"    "Pooled"       0.08046     238       720      0.33056     0.019803
+    8     "Ratio12"        "OFDM"      "Adaptive"     0.06955      98       720      0.13611    0.0046929
+    8     "Ratio12"        "OFDM"      "Fixed16"     0.074181     123       720      0.17083    0.0070747
+    8     "Ratio12"        "OFDM"      "KnownPDP"    0.068989      90       720        0.125    0.0043349
+    8     "Ratio12"        "OFDM"      "Pooled"      0.080626     193       720      0.26806     0.011957
+    8     "Ratio12"        "SC-FDE"    "Adaptive"     0.06955     135       720       0.1875    0.0089952
+    8     "Ratio12"        "SC-FDE"    "Fixed16"     0.074181     170       720      0.23611     0.011968
+    8     "Ratio12"        "SC-FDE"    "KnownPDP"    0.068989     125       720      0.17361     0.008431
+    8     "Ratio12"        "SC-FDE"    "Pooled"      0.080626     231       720      0.32083     0.017654
+    8     "Ratio16"        "OFDM"      "Adaptive"    0.072686     108       720         0.15    0.0055501
+    8     "Ratio16"        "OFDM"      "Fixed16"     0.072614     108       720         0.15    0.0055339
+    8     "Ratio16"        "OFDM"      "KnownPDP"    0.072019     106       720      0.14722     0.005127
+    8     "Ratio16"        "OFDM"      "Pooled"      0.080647     185       720      0.25694     0.011784
+    8     "Ratio16"        "SC-FDE"    "Adaptive"    0.072686     155       720      0.21528    0.0095052
+    8     "Ratio16"        "SC-FDE"    "Fixed16"     0.072614     154       720      0.21389    0.0094835
+    8     "Ratio16"        "SC-FDE"    "KnownPDP"    0.072019     148       720      0.20556     0.009337
+    8     "Ratio16"        "SC-FDE"    "Pooled"      0.080647     233       720      0.32361     0.016184
+    8     "Ratio20"        "OFDM"      "Adaptive"    0.076654     137       720      0.19028    0.0072537
+    8     "Ratio20"        "OFDM"      "Fixed16"     0.079651     157       720      0.21806    0.0098958
+    8     "Ratio20"        "OFDM"      "KnownPDP"    0.075874     130       720      0.18056     0.006977
+    8     "Ratio20"        "OFDM"      "Pooled"      0.080526     176       720      0.24444     0.010889
+    8     "Ratio20"        "SC-FDE"    "Adaptive"    0.076654     196       720      0.27222      0.01237
+    8     "Ratio20"        "SC-FDE"    "Fixed16"     0.079651     215       720      0.29861     0.015061
+    8     "Ratio20"        "SC-FDE"    "KnownPDP"    0.075874     189       720       0.2625     0.011686
+    8     "Ratio20"        "SC-FDE"    "Pooled"      0.080526     226       720      0.31389     0.015788
+    8     "Tail12"         "OFDM"      "Adaptive"    0.062468      50       720     0.069444    0.0024251
+    8     "Tail12"         "OFDM"      "Fixed16"     0.069786      96       720      0.13333    0.0051541
+    8     "Tail12"         "OFDM"      "KnownPDP"    0.061926      46       720     0.063889    0.0021593
+    8     "Tail12"         "OFDM"      "Pooled"      0.080655     187       720      0.25972       0.0132
+    8     "Tail12"         "SC-FDE"    "Adaptive"    0.062468      93       720      0.12917    0.0052951
+    8     "Tail12"         "SC-FDE"    "Fixed16"     0.069786     136       720      0.18889    0.0093533
+    8     "Tail12"         "SC-FDE"    "KnownPDP"    0.061926      85       720      0.11806    0.0049642
+    8     "Tail12"         "SC-FDE"    "Pooled"      0.080655     235       720      0.32639     0.018495
+    8     "Tail20"         "OFDM"      "Adaptive"    0.079752     176       720      0.24444    0.0097656
+    8     "Tail20"         "OFDM"      "Fixed16"     0.080302     178       720      0.24722     0.010183
+    8     "Tail20"         "OFDM"      "KnownPDP"    0.078924     169       720      0.23472    0.0092014
+    8     "Tail20"         "OFDM"      "Pooled"      0.080516     178       720      0.24722     0.010726
+    8     "Tail20"         "SC-FDE"    "Adaptive"    0.079752     233       720      0.32361     0.015158
+    8     "Tail20"         "SC-FDE"    "Fixed16"     0.080302     230       720      0.31944     0.015424
+    8     "Tail20"         "SC-FDE"    "KnownPDP"    0.078924     226       720      0.31389     0.014155
+    8     "Tail20"         "SC-FDE"    "Pooled"      0.080516     231       720      0.32083     0.015674
+    8     "Uniform"        "OFDM"      "Adaptive"    0.080838     191       720      0.26528     0.010851
+    8     "Uniform"        "OFDM"      "Fixed16"     0.080747     184       720      0.25556     0.010395
+    8     "Uniform"        "OFDM"      "KnownPDP"    0.080334     187       720      0.25972     0.010569
+    8     "Uniform"        "OFDM"      "Pooled"      0.080499     188       720      0.26111      0.01065
+    8     "Uniform"        "SC-FDE"    "Adaptive"    0.080838     236       720      0.32778     0.015967
+    8     "Uniform"        "SC-FDE"    "Fixed16"     0.080747     238       720      0.33056     0.015853
+    8     "Uniform"        "SC-FDE"    "KnownPDP"    0.080334     231       720      0.32083     0.015815
+    8     "Uniform"        "SC-FDE"    "Pooled"      0.080499     231       720      0.32083     0.015918
+
+Rows with different failure counts = 0 of 168
+All adaptive cuts and channel MSE checks passed.
