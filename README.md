@@ -96,5 +96,3 @@ bash phase6/run.sh
 ```
 
 For the original Lab 4 Python simulation use `bash lab4/run.sh`. The Python simulations compile a local sum-product decoder. The MATLAB replay uses the toolbox decoder.
-
-Code and analysis were developed with AI assistance. These are exploratory simulation results.
