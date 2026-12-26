@@ -2,6 +2,8 @@
 
 Start with all_methods.csv. Filter Profile to Cut10 and Wave to OFDM. Failed counts words with at least one incorrect information bit. BLER divides Failed by 1,200. BER counts individual information-bit errors. Split is the proportion selecting two groups, not the probability of recovering the true boundary. For DFT-LS, Choice=0 is a placeholder for no split.
 
+[Extended comparisons planned for 30 December and validation review for 31 December](../EXPERIMENT_PLAN.md)
+
 ## Design
 
 The 8 dB stress test uses 600 paired frames per scenario, 120 for each seed from 501 through 505. The same underlying draws feed every scenario, method and waveform at each frame index. Subsets are dependent. The uplink has two QPSK users, four receive antennas, 256 tones, 32 disjoint pilots per user, and a custom rate-1/2 sparse code with up to 25 decoding iterations. Data Eb/N0 excludes pilot and prefix energy. No Doppler, interblock interference or fractional delays. The channel remains fixed through training and data. Each antenna link has 24 Gaussian taps with expected summed power 1/4.

@@ -1,6 +1,6 @@
 # Lab 2 | How many delayed copies should a receiver keep?
 
-26 December 2026 • Guided MATLAB experiment • Exploratory
+MATLAB R2024b · Delay support · [Array scaling planned for 27 December](../EXPERIMENT_PLAN.md)
 
 ## First reading
 

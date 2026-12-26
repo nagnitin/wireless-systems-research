@@ -1,6 +1,6 @@
 # Lab 4 | Can pilots reveal where the channel changes?
 
-Nitin Ranjan Nag • 26 December 2026 • exploratory study for discussion with Professor Rui Dinis
+Adaptive grouping · [Standardized channel tests planned for 29 December](../EXPERIMENT_PLAN.md)
 
 ## Main result
 
@@ -37,6 +37,6 @@ The supplied results came from Python 3.12 and the project's C++ sum-product dec
 - To audit existing logs without recompilation, run python analyze.py and python check.py. The latter uses direct tap-domain observations and explicit link deletion to check 7,560 cuts and adaptive MSE values. It does not independently decode.
 - summary.csv contains all 168 conditions. cuts.csv counts selected boundaries, with 0 meaning pooled. Each run CSV has the selected cut copied across methods for pairing. Raw counts hard coded-bit errors out of 1024, Err1 and Err2 count information errors out of 256 per user. MATLAB profile order is Ratio12, Ratio16, Ratio20, Tail12, Tail20, Exponential, Uniform. Wave order is OFDM, SC-FDE. Method order is Pooled, Fixed16, Adaptive, KnownPDP.
 
-## Proposed roadmap
+## Related experiments
 
-Phases 1–4 cover the channel-estimation baseline, delay mismatch, controlled comparisons and this adaptive pilot experiment. Phase 5 should compare published alternatives and seek supervisor feedback. Phase 6 should test off-grid boundaries, correlated antennas, estimated noise and a conservative preference for pooling on fresh seeds, with matched runtime measurements. Phase 7 covers the manuscript and reproducibility review. This plan is provisional. No supervisor approval or novelty claim is implied.
+The [stress tests](../phase6/README.md) cover off-grid boundaries, correlated antennas and estimated noise. The [MATLAB replay](matlab/README.md) checks the saved inputs against the Python and C++ results.

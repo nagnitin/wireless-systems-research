@@ -1,6 +1,6 @@
 # Lab 3 | Which part of the receiver matters?
 
-Nitin Ranjan Nag • NOVA internship • exploratory simulation • 26 December 2026
+MATLAB R2024b · Receiver comparison · [Iterative feedback planned for 28 December](../EXPERIMENT_PLAN.md)
 
 ## Read the experiment in four steps
 
@@ -54,6 +54,6 @@ In Split16 at 8 dB, the sequence Switch → GroupBasic → GroupLLR → GroupFul
 
 The exponential case still leaves room for improvement. GroupFull failed on 16.67% of OFDM words versus 7.64% with KnownPDP. The fixed split cannot describe a smooth decay well. Moving the true split also changes the per-tap contrast because tail power stays fixed. The present run cannot isolate the effect of boundary mismatch alone.
 
-## Proposed follow-up
+## Related experiment
 
-Hold the early-to-late power ratio per tap at 5.75 (the Split16 value), move the cut to 12, 16 or 20 and normalize the total power. Keep the existing fixed-tail family as a separate test. Compare pooling, fixed split, and pilot-only selection among pooling and candidate cuts. Choose the model by predicting held-out pilot observations across antenna links before refitting on all links. Keep true tap powers out of model selection. Freeze the rule before running fresh seeds. Evaluate paired BLER at 7, 8 and 9 dB, include flat and exponential controls and record computation time. Confirm the direction with Professor Dinis before treating it as the paper topic.
+[Adaptive grouping](../lab4/README.md) tests whether pilots can reveal the power boundary when its location is unknown.

@@ -70,6 +70,8 @@ I tested boundaries at taps 10 and 18, neither of which the receiver could choos
 
 The current simulations use a linear receiver, four receive antennas and synthetic channels with sample-spaced delays. I have yet to test larger arrays, iterative block decision-feedback equalization (IB-DFE) and standardized multipath profiles. The next comparison is whether the extra computation of cross-validation is worthwhile when a simpler likelihood rule can choose the same boundary.
 
+[View the remaining experiments and target dates through 31 December](EXPERIMENT_PLAN.md)
+
 ## Reproduce the experiments
 
 Use a clean checkout for experiments. Python scripts regenerate some tracked CSV files. MATLAB writes timestamped output folders for Labs 1–4 and Phase 6.

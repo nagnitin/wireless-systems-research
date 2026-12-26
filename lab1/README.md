@@ -1,6 +1,6 @@
 # Lab 1 | How does an imperfect channel estimate affect decoding?
 
-26 December 2026 · MATLAB R2024b · First guided experiment for Nitin Ranjan Nag
+MATLAB R2024b · Two-user uplink · [Baseline review planned for 26 December](../EXPERIMENT_PLAN.md)
 
 This experiment ran in MATLAB R2024b on Windows. The original pilot was supplied in the project handoff. These are simulation results for study, with no claim of independent student validation, supervisor endorsement or novelty.
 
@@ -43,6 +43,6 @@ At 8 dB versus Pilot LS, OFDM improved by 2.47 percentage points (95% interval 1
 
 The known 16-tap uniform delay profile, known noise variance, custom code, linear equalization and assumed sufficient cyclic prefix limit generalization. Training consumes one block per data block. Eb/N0 excludes training and prefix energy. These results are separate from the Python simulation and do not test iterative feedback.
 
-## Next controlled question
+## Related experiment
 
-If the real channel has 24 taps and the estimator retains 16, what happens to BLER? Separate the true and assumed lengths before changing either. Keep total channel power, pilot energy and data fixed. Compare a matched 16-tap control with 24-tap channels estimated using 16 and 24 taps. The current zero-noise and MSE checks assume matched support and must be adapted for that experiment.
+[Delay mismatch](../lab2/README.md) tests what happens when the receiver assumes the wrong number of taps.
