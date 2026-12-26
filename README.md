@@ -1,24 +1,80 @@
-# Wireless Systems Research
+# Wireless Systems Research | LDPC-coded MIMO-OFDM and SC-FDE
 
-Simulation experiments on channel estimation and receiver design for LDPC-coded MIMO uplinks. Two QPSK users transmit to four receive antennas. The same data and channel draws support paired comparisons of OFDM and SC-FDE.
+**[MATLAB receiver](lab4/dinis_lab4.m)** · [Results across channel profiles](lab4/summary.csv) · [Stress tests](phase6/all_methods.csv) · [Reproduce the experiments](#reproduce-the-experiments)
 
-## Experiment index
+I built a simulated uplink in which two users transmit to four receive antennas. I used the same LDPC code for OFDM and single-carrier transmission with frequency-domain equalization (SC-FDE). My question was **can the receiver use pilots to decide which delayed copies of the signal to trust?**
 
-| Directory | Question | Start here |
-|---|---|---|
-| [pilot](pilot) | How does soft-information scaling affect decoding with known channels? | [MATLAB pilot](pilot/run_study.m) |
-| [baseline](baseline) | How much does uncertainty-aware filtering contribute? | [Derivation and controls](baseline/README.md) |
-| [lab1](lab1) | What does channel estimation cost? | [MATLAB results](lab1/summary.csv) |
-| [lab2](lab2) | What happens when the delay support is wrong? | [Delay mismatch](lab2/README.md) |
-| [lab3](lab3) | Which receiver component explains the improvement? | [Controlled comparisons](lab3/paired.csv) |
-| [lab4](lab4) | Can pilots reveal the boundary between strong and weak paths? | [Adaptive selection](lab4/README.md) · [Replay audit](lab4/matlab/audit.csv) |
-| [phase6](phase6) | How robust is grouping to correlation, noise estimation and off-grid cuts? | [Phase 5 prior work](phase6/prior_work.csv) · [Phase 6 results](phase6/all_methods.csv) |
+When the channel power dropped after tap 12, a receiver that always split the channel after tap 16 missed that change. At 8 dB, choosing the split from pilots reduced failed codewords from **123 to 98 for OFDM** and **170 to 135 for SC-FDE**, out of 720 per waveform. When the power was uniform, the receiver often found a split where none existed.
 
-## Reproduce
+## How I chose the split
+
+A tap represents one possible arrival delay. A weak late arrival can carry useful signal, but giving it the same weight as a strong early arrival can amplify noise. I compared three ways to handle this uncertainty.
+
+- **Pooled** estimates one average power across all 24 taps.
+- **Fixed** estimates separate powers for the first 16 taps and the last eight.
+- **Adaptive** chooses between pooling and splitting after tap 8, 12, 16 or 20.
+
+For each candidate, I held out one of the eight transmit–receive links. I estimated the power in each group from the other seven links and scored how well it predicted the held-out pilot observations. I repeated this for every link, selected the lowest total Gaussian prediction loss and refitted the weights using all eight links.
+
+### What changed when the receiver chose its own boundary?
+
+In the `Ratio12` channel, each early tap had 5.75 times the expected power of each late tap. The receiver selected tap 12 in **355 of 360 frames** at 8 dB. Each frame carried two codewords. A codeword counted as failed if any information bit was wrong.
+
+| Receiver | OFDM block error rate | SC-FDE block error rate |
+|---|---:|---:|
+| Pooled | 26.81% | 32.08% |
+| Fixed split at 16 | 17.08% | 23.61% |
+| **Adaptive split** | **13.61%** | **18.75%** |
+| Reference with known average tap powers | 12.50% | 17.36% |
+
+The reference still estimates individual channel coefficients from noisy pilots. It knows the average power at each delay.
+
+![Reduction in block error rate relative to a fixed split at tap 16, by channel profile and signal strength](lab4/gains.png)
+
+**How to read the graph.** Points to the right of zero favor adaptive grouping. Each panel has its own horizontal scale. At 8 dB on `Ratio12`, the reduction was 3.47 percentage points for OFDM (95% interval 1.39–5.56) and 4.86 points for SC-FDE (3.06–6.81). The advantage largely disappeared when the true boundary was already at 16.
+
+[Channel definitions](lab4/README.md) · [Selected boundaries](lab4/cuts.csv) · [Paired uncertainty intervals](lab4/paired.csv)
+
+## Which receiver change helped most?
+
+I separated three changes that could affect decoding. I changed how the receiver weights the channel taps, how confident it tells the LDPC decoder to be, and how the equalizer accounts for estimation error. In this experiment the true boundary stayed at tap 16, so boundary selection could not explain the improvement.
+
+| Receiver change, applied cumulatively | OFDM failures | SC-FDE failures |
+|---|---:|---:|
+| Keep or discard all eight late taps together | 273 | 342 |
+| Apply a continuous weight to each group | 161 | 213 |
+| Adjust the bit log-likelihood ratios (LLRs) | 144 | 188 |
+| Account for channel uncertainty in the MMSE equalizer | **130** | **157** |
+
+Each column uses 720 codewords at 8 dB on `Split16`. **Changing the weights produced the largest reduction in this sequence.** Adjusting only the LLR magnitudes also helped. MATLAB verified that every hard bit decision before decoding stayed the same during that step. The decoder benefited from a change in confidence alone.
+
+[Soft-information pilot](pilot/run_study.m) · [Receiver derivation](baseline/README.md) · [Channel estimation baseline](lab1/README.md) · [Delay mismatch](lab2/README.md) · [Controlled comparison](lab3/summary.csv)
+
+## Does the improvement hold on unfamiliar channels?
+
+I tested boundaries at taps 10 and 18, neither of which the receiver could choose. I also tested correlated receive antennas, estimated noise power and a smaller drop in tap power. Each configuration used 1,200 codewords at 8 dB.
+
+**A simpler method tied the adaptive receiver on the strong tap-10 channel.** Both cross-validation and in-sample maximum likelihood produced 208 OFDM failures and 261 SC-FDE failures. The fixed split produced 269 and 316. The benefit here came from allowing the split to move. These results do not establish an advantage for cross-validation over maximum likelihood.
+
+**Fewer unnecessary splits did not always mean fewer decoding errors.** On a uniform channel, a power-ratio test reduced unnecessary splits from 45.33% to 4.17% of frames. With a weaker power drop at tap 10, the same test increased SC-FDE failures from 367 to 379. This trade-off is the main open question.
+
+[MATLAB stress test](phase6/dinis_phase6.m) · [All seven methods](phase6/all_methods.csv) · [Paired comparisons](phase6/paired.csv) · [Related work](phase6/prior_work.csv)
+
+## How I kept the comparisons fair
+
+- **Signal model.** Both waveforms use QPSK, 256 tones, a custom rate-1/2 LDPC code and 32 disjoint pilot tones per user. The reported data $E_b/N_0$ excludes pilot and cyclic-prefix energy.
+- **Paired trials.** Within each comparison, receivers share the transmitted bits, channel and noise. I resampled whole frames within each seed 5,000 times to estimate pointwise 95% intervals, keeping both users together.
+- **Independent implementations.** I replayed the saved inputs in MATLAB R2024b and compared them with Python and a C++ sum-product decoder. The selected boundaries and error counts matched across [60,480 adaptive-study records](lab4/matlab/audit.csv) and [42,000 stress-test records](phase6/matlab/audit.csv). Replaying the same inputs adds no independent trials. The DFT-LS and permutation comparisons ran in Python only.
+
+## What remains open
+
+The current simulations use a linear receiver, four receive antennas and synthetic channels with sample-spaced delays. I have yet to test larger arrays, iterative block decision-feedback equalization (IB-DFE) and standardized multipath profiles. The next comparison is whether the extra computation of cross-validation is worthwhile when a simpler likelihood rule can choose the same boundary.
+
+## Reproduce the experiments
 
 Use a clean checkout for experiments. Python scripts regenerate some tracked CSV files. MATLAB writes timestamped output folders for Labs 1–4 and Phase 6.
 
-From the repository root in MATLAB R2024b with Communications Toolbox, run
+From the repository root in MATLAB R2024b with Communications Toolbox, run the two main comparisons
 
 ```matlab
 cd lab4
@@ -41,12 +97,4 @@ bash phase6/run.sh
 
 For the original Lab 4 Python simulation use `bash lab4/run.sh`. The Python simulations compile a local sum-product decoder. The MATLAB replay uses the toolbox decoder.
 
-## Reading the results
-
-![Lab 4 paired block error reduction for two waveforms](lab4/gains.png)
-
-Positive values favor adaptive selection over a fixed split at tap 16. Read each panel on its own horizontal scale. The gain depends on the channel profile. A uniform profile can make a simpler estimator competitive.
-
-The MATLAB comparisons cover 60,480 Lab 4 and 42,000 Phase 6 records. The additional DFT-LS and permutation benchmarks ran in Python only. A replay uses the same inputs and does not increase the independent sample count. The experiments use a custom rate-half code and simulated channels. These exploratory results do not establish novelty or performance on measured channels.
-
-Code and analysis were developed with AI assistance. See the individual experiment notes for design choices and limitations.
+Code and analysis were developed with AI assistance. These are exploratory simulation results.
