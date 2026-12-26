@@ -32,7 +32,7 @@ Equating them yields r = n, or about 15.85%. This is a theoretical MSE crossover
 
 ## Controls and limitations
 
-The assistant ran this on the local MATLAB installation. Two users, four receive antennas, unit-energy QPSK, 256 tones, custom rate-half LDPC, 25 decoder iterations, uniform power within each group, known noise and sufficient prefix. Each profile uses the same underlying Gaussian draws, payload, pilot noise and data noise. The data-only Eb/N0 excludes the separate training block and prefix. Each condition uses 250 frames per seed (201–203) with two words per frame.
+The MATLAB simulation used two users, four receive antennas, unit-energy QPSK, 256 tones and a custom rate-1/2 LDPC code with up to 25 decoding iterations. It assumed uniform power within each group, known noise power and a sufficient cyclic prefix. Each profile uses the same underlying Gaussian draws, payload, pilot noise and data noise. The data-only Eb/N0 excludes the separate training block and prefix. Each condition uses 250 frames per seed (201–203) with two words per frame.
 
 The hard switch selected 24 taps on 0, 8 and 750 of 750 frames respectively. GroupMMSE outperformed the switch in all six comparisons, but it changes both tap weighting and equalizer regularization. Its assumed two-group boundary matches the simulated power profiles. Neither novelty nor robustness to other boundaries follows. Prior reading on delay mismatch and noise suppression [ETRI](https://ksp.etri.re.kr/ksp/article/read?id=42264).
 
