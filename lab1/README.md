@@ -2,7 +2,7 @@
 
 26 December 2026 · MATLAB R2024b · First guided experiment for Nitin Ranjan Nag
 
-The assistant prepared and ran this extension on the Windows MATLAB installation. The original pilot was supplied in the project handoff. These are simulation results for study, with no claim of independent student validation, supervisor endorsement or novelty.
+This experiment ran in MATLAB R2024b on Windows. The original pilot was supplied in the project handoff. These are simulation results for study, with no claim of independent student validation, supervisor endorsement or novelty.
 
 ## Start with one row
 
