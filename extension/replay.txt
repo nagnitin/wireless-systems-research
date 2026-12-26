@@ -1,0 +1,22 @@
+24.2.0.2712019 (R2024b)
+Seed 601, R=4 complete
+Seed 601, R=8 complete
+Seed 601, R=16 complete
+Seed 601, R=32 complete
+Seed 601, R=64 complete
+Seed 602, R=4 complete
+Seed 602, R=8 complete
+Seed 602, R=16 complete
+Seed 602, R=32 complete
+Seed 602, R=64 complete
+Seed 603, R=4 complete
+Seed 603, R=8 complete
+Seed 603, R=16 complete
+Seed 603, R=32 complete
+Seed 603, R=64 complete
+    {'Cut'}    {'MSE'}    {'Raw'}    {'E1'}    {'E2'}
+
+     0     0     0     0     0
+
+PASS 2880 rows. Maximum MSE difference 2.91e-16
+

@@ -1,6 +1,6 @@
 # Wireless Systems Research | LDPC-coded MIMO-OFDM and SC-FDE
 
-**[MATLAB receiver](lab4/dinis_lab4.m)** · [Results across channel profiles](lab4/summary.csv) · [Stress tests](phase6/all_methods.csv) · [Reproduce the experiments](#reproduce-the-experiments)
+**[MATLAB receiver](lab4/dinis_lab4.m)** · [Results across channel profiles](lab4/summary.csv) · [Stress tests](phase6/all_methods.csv) · [Array and feedback experiments](extension/README.md) · [Reproduce the experiments](#reproduce-the-experiments)
 
 I built a simulated uplink in which two users transmit to four receive antennas. I used the same LDPC code for OFDM and single-carrier transmission with frequency-domain equalization (SC-FDE). My question was **can the receiver use pilots to decide which delayed copies of the signal to trust?**
 
@@ -64,25 +64,38 @@ I tested boundaries at taps 10 and 18, neither of which the receiver could choos
 
 - **Signal model.** Both waveforms use QPSK, 256 tones, a custom rate-1/2 LDPC code and 32 disjoint pilot tones per user. The reported data $E_b/N_0$ excludes pilot and cyclic-prefix energy.
 - **Paired trials.** Within each comparison, receivers share the transmitted bits, channel and noise. I resampled whole frames within each seed 5,000 times to estimate pointwise 95% intervals, keeping both users together.
-- **Independent implementations.** I replayed the saved inputs in MATLAB R2024b and compared them with Python and a C++ sum-product decoder. The selected boundaries and error counts matched across [60,480 adaptive-study records](lab4/matlab/audit.csv) and [42,000 stress-test records](phase6/matlab/audit.csv). Replaying the same inputs adds no independent trials. The DFT-LS and permutation comparisons ran in Python only.
+- **Independent implementations.** I replayed the saved inputs in MATLAB R2024b and compared them with Python and a C++ sum-product decoder. The selected boundaries and error counts matched across [60,480 adaptive-study records](lab4/matlab/audit.csv) and [42,000 stress-test records](phase6/matlab/audit.csv). Replaying the same inputs adds no independent trials. The original Phase 6 DFT-LS and permutation comparisons ran in Python only.
 
-## What remains open
+## How much feedback helps?
 
-The current simulations use a linear receiver, four receive antennas and synthetic channels with sample-spaced delays. I have yet to test larger arrays, iterative block decision-feedback equalization (IB-DFE) and standardized multipath profiles. The next comparison is whether the extra computation of cross-validation is worthwhile when a simpler likelihood rule can choose the same boundary.
+I compared linear SC-FDE with up to four equalizer passes. The receiver feeds soft symbol estimates back to the equalizer after each pass. At 8 dB, a follow-up with fresh random seeds gave these [failed codeword counts](extension/holdout.csv) out of 2,400 per condition.
 
-[View the remaining experiments and target dates through 31 December](EXPERIMENT_PLAN.md)
+| Channel profile | OFDM | Linear SC-FDE | Pass 2 | Pass 3 | Pass 4 |
+|---|---:|---:|---:|---:|---:|
+| TDL-A | 520 | 550 | 489 | 485 | 484 |
+| TDL-C | 305 | 329 | 234 | 242 | 227 |
+
+The second pass accounted for about 93% of the total reduction in failures on both profiles. The [paired intervals](extension/holdout_pairs.csv) for the additional benefit of passes 3 and 4 include zero. I would test a two-pass baseline against a receiver that decides when to stop using its own confidence estimates.
+
+![SC-FDE error rates by array size and feedback pass](extension/results.png)
+
+Across the [array tests](extension/summary.csv), maximum likelihood and cross-validation differed by at most one failed word out of 240 per condition. Results depended strongly on whether the total received power or the power per antenna stayed constant.
+
+The [MATLAB replay](extension/run_extension.m) matched the selected boundaries and error counts for [2,880 rows](extension/replay.txt) covering all 240 initial configurations. The full sweep and the separate 30-seed follow-up ran in Python and C++. See the [experiment checklist](EXPERIMENT_PLAN.md) for settings, evidence and open questions.
 
 ## Reproduce the experiments
 
 Use a clean checkout for experiments. Python scripts regenerate some tracked CSV files. MATLAB writes timestamped output folders for Labs 1–4 and Phase 6.
 
-From the repository root in MATLAB R2024b with Communications Toolbox, run the two main comparisons
+From the repository root in MATLAB R2024b with Communications Toolbox, run the main comparisons
 
 ```matlab
 cd lab4
 S4 = dinis_lab4;
 cd ../phase6
 S6 = dinis_phase6;
+cd ../extension
+extResults = run_extension; % rewrites matlab_replay.csv
 cd ..
 ```
 
@@ -98,3 +111,5 @@ bash phase6/run.sh
 ```
 
 For the original Lab 4 Python simulation use `bash lab4/run.sh`. The Python simulations compile a local sum-product decoder. The MATLAB replay uses the toolbox decoder.
+
+For the array sweep, feedback tests and independent follow-up, see the [extension reproduction instructions](extension/README.md#reproduction-and-scope).

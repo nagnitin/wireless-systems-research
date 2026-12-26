@@ -1,20 +1,19 @@
-# Receiver experiments | 26–31 December 2026
+# Receiver experiment checklist
 
-The dates below are targets for the remaining work. The existing MATLAB runs and their validation records are preserved. Mark an experiment complete only when its code, settings and results are available.
+The dates are the original December 2026 targets. Each row links to the completed experiment and its evidence.
 
-| Target | Experiment | Evidence to save |
+| Target | Experiment | Evidence |
 |---|---|---|
-| 26 Dec | Review the [coded baseline](lab1/README.md) and [delay mismatch](lab2/README.md). Check energy normalization and pilot overhead before changing the array size. | Record the reference configuration, seeds and error counts for the 2 × 4 control. |
-| 27 Dec | Extend the [receiver comparison](lab3/README.md) to 8, 16, 32 and 64 receive antennas. Keep two users and the same pilot budget. | Report BER, BLER and runtime for each array size. Separate fixed total link power from fixed per-antenna power. |
-| 28 Dec | Add iterative block decision-feedback equalization (IB-DFE) to SC-FDE. Retain linear SC-FDE and OFDM as controls. | Compare the first iteration with the linear receiver, then record errors and runtime for iterations 2–4. Document exactly what feeds back. |
-| 29 Dec | Test [adaptive grouping](lab4/README.md) on two standardized multipath profiles, starting with 3GPP TDL-A and TDL-C. | Record the standard version, delay spread, sampling rate, fractional-delay treatment and cyclic-prefix coverage. Check for pilot aliasing. |
-| 30 Dec | Extend the [stress tests](phase6/README.md) across signal strengths. Compare likelihood selection, cross-validation and both safeguards on identical inputs. | Save paired error rates, false-split rates, confidence intervals and timings. Distinguish MATLAB results from Python-only benchmarks. |
-| 31 Dec | Audit the new results and update the [prior-work comparison](phase6/prior_work.csv). | Recompute summaries from frame logs, list discrepancies and identify cases where a simpler receiver performs equally well or better. |
+| 26 Dec | Baseline and energy accounting | [Control counts and pilot overhead](extension/README.md#reference-settings-and-signal-model) |
+| 27 Dec | Arrays with 4–64 receive antennas under two power assumptions | [BER, BLER and runtime](extension/summary.csv) |
+| 28 Dec | Linear and iterative SC-FDE, passes 1–4 | [Feedback implementation](extension/experiment.py) and [follow-up results](extension/holdout.csv) |
+| 29 Dec | TDL-A and TDL-C delay profiles | [Delay and power tables](extension/profiles.csv) and [model assumptions](extension/README.md#reference-settings-and-signal-model) |
+| 30 Dec | Likelihood, cross-validation and safeguards at 6, 8 and 10 dB | [Paired estimates](extension/paired.csv) and [selection timings](extension/median_us.csv) |
+| 31 Dec | Recompute summaries, check MATLAB agreement and compare prior work | [Audit](extension/audit.py), [MATLAB log](extension/replay.txt) and [prior work](extension/prior_work.csv) |
 
-## Decisions still open
+## Open questions
 
-- Does the extra cost of cross-validation reduce decoding errors compared with maximum likelihood when the receiver has more antennas?
-- Does feedback improve SC-FDE when pilot estimates are inaccurate, or does it reinforce early decision errors?
-- Do the safeguards still help when path delays fall between samples?
+- Can reliability-based stopping improve on two fixed passes under unseen channel conditions?
+- How much of the large-array performance loss at fixed total power comes from the pilot budget? Compare against perfect channel knowledge and vary pilot energy.
 
 [Return to the research overview](README.md)
