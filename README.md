@@ -73,7 +73,7 @@ The two pilot combs are spaced eight tones apart, with offsets of zero and four.
 For complex noise variance $n$ and 32 unit pilots, the noise variance in a delay bin is $q=n/32$. I model a noisy tap as $z=h+e$, where $h$ is the channel coefficient and $e$ is the pilot estimation error. For a group of delay bins $G$, the receiver averages power over the bins and antenna links.
 
 $$
-\widehat p_G = \max\left(0,\operatorname{mean}_{G,\,\mathrm{links}} |z|^2-q\right),
+\widehat p_G = \max\left(0,\mathrm{mean}_{G,\,\mathrm{links}} |z|^2-q\right),
 \qquad b_G = \frac{\widehat p_G}{\widehat p_G+q},
 \qquad \widehat h=b_G z.
 $$
